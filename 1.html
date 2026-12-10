@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>艾爾之光 歐服 (Elsword EU) 中文更新懶人包</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+        }
+        body {
+            font-family: "Microsoft JhengHei", "PingFang HK", sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+        header h1 { margin: 0; font-size: 1.8rem; }
+        header p { margin: 0.5rem 0 0; opacity: 0.9; font-size: 0.95rem; }
+        .container {
+            max-width: 850px;
+            margin: 1.5rem auto;
+            padding: 0 1rem;
+        }
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .filter-btns button {
+            background: var(--card-bg);
+            border: 1px solid #cbd5e1;
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+        .filter-btns button.active, .filter-btns button:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        #searchInput {
+            padding: 0.45rem 0.8rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            width: 220px;
+            font-size: 0.9rem;
+        }
+        .post-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--primary);
+        }
+        .post-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-bottom: 0.5rem;
+        }
+        .tag {
+            padding: 0.15rem 0.6rem;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.75rem;
+            color: white;
+        }
+        .tag-update { background-color: #2563eb; } /* 版本更新 */
+        .tag-event { background-color: #16a34a; }  /* 活動 */
+        .tag-shop { background-color: #d97706; }   /* 商城/挫冰 */
+        .post-title {
+            margin: 0 0 0.8rem;
+            font-size: 1.3rem;
+            color: #0f172a;
+        }
+        .post-content ul {
+            padding-left: 1.2rem;
+            margin: 0.5rem 0;
+        }
+        .post-content li { margin-bottom: 0.4rem; }
+        .highlight {
+            background-color: #fef08a;
+            padding: 0 4px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>⚔️ 艾爾之光 歐服 (Elsword EU) 中文更新懶人包</h1>
+    <p>手動精選重點翻譯 • 活動日程 • 商城挫冰機情報</p>
+</header>
+
+<div class="container">
+    <!-- 篩選與搜尋列 -->
+    <div class="controls">
+        <div class="filter-btns">
+            <button class="active" onclick="filterPosts('all', this)">全部資訊</button>
+            <button onclick="filterPosts('update', this)">版本更新</button>
+            <button onclick="filterPosts('event', this)">焦點活動</button>
+            <button onclick="filterPosts('shop', this)">商城 / 挫冰</button>
+        </div>
+        <input type="text" id="searchInput" onkeyup="searchPosts()" placeholder="搜尋關鍵字 (例如：共鳴、挫冰)...">
+    </div>
+
+    <!-- 更新文章列表區：每次新增更新，就複製下面一個 <article> 貼在最上方 -->
+    <div id="postList">
+
+        <!-- 【範本 1：版本更新】 -->
+        <article class="post-card" data-category="update">
+            <div class="post-meta">
+                <span class="tag tag-update">版本更新</span>
+                <span>📅 2026-12-10 維護後實裝</span>
+            </div>
+            <h2 class="post-title">【懶人包】最新副本平衡調整與便利性改善</h2>
+            <div class="post-content">
+                <ul>
+                    <li><strong>新系統實裝：</strong>開放角色共鳴度上限提升，並新增快捷預設欄位。</li>
+                    <li><strong>副本調整：</strong>深淵襲擊戰部分王怪血量下調 15%，通關材料掉落率提升。</li>
+                    <li><strong>職業平衡：</strong>調整部分角色 PVE 技能倍率（詳細數值請留意各職業群組討論）。</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- 【範本 2：焦點活動】 -->
+        <article class="post-card" data-category="event">
+            <div class="post-meta">
+                <span class="tag tag-event">焦點活動</span>
+                <span>📅 2026-12-10 ~ 2026-12-24</span>
+            </div>
+            <h2 class="post-title">【活動】週末狂熱加倍與每日在線獎勵</h2>
+            <div class="post-content">
+                <ul>
+                    <li><strong>週六、週日限定：</strong>全天 <span class="highlight">經驗值 2 倍</span>、掉落率 2 倍、無限疲勞度。</li>
+                    <li><strong>每日任務：</strong>累積在線滿 30 分鐘可領取「賢者的魔法石 x10」、「虹霓珠 x50」。</li>
+                </ul>
+            </div>
+        </article>
+
+        <!-- 【範本 3：商城/挫冰】 -->
+        <article class="post-card" data-category="shop">
+            <div class="post-meta">
+                <span class="tag tag-shop">商城 / 挫冰</span>
+                <span>📅 2026-12-10 上架</span>
+            </div>
+            <h2 class="post-title">【商城】新期挫冰機與冬季時裝禮包上架</h2>
+            <div class="post-content">
+                <ul>
+                    <li><strong>新挫冰機：</strong>本期主打套裝登場，同步推出「1+1 挫冰機禮包」（限購 3 組）。</li>
+                    <li><strong>定制動作：</strong>新增冬季雙人坐騎與待機動作。</li>
+                </ul>
+            </div>
+        </article>
+
+    </div>
+</div>
+
+<footer>
+    本網站為玩家自製中文資訊整理，實際內容以 Elsword EU 官方公告為準。
+</footer>
+
+<script>
+    let currentCategory = 'all';
+
+    function filterPosts(category, btnElement) {
+        currentCategory = category;
+        document.querySelectorAll('.filter-btns button').forEach(btn => btn.classList.remove('active'));
+        btnElement.classList.add('active');
+        applyFilters();
+    }
+
+    function searchPosts() {
+        applyFilters();
+    }
+
+    function applyFilters() {
+        const keyword = document.getElementById('searchInput').value.toLowerCase();
+        const posts = document.querySelectorAll('.post-card');
+
+        posts.forEach(post => {
+            const category = post.getAttribute('data-category');
+            const text = post.innerText.toLowerCase();
+            const matchCategory = (currentCategory === 'all' || category === currentCategory);
+            const matchKeyword = text.includes(keyword);
+
+            post.style.display = (matchCategory && matchKeyword) ? 'block' : 'none';
+        });
+    }
+</script>
+
+</body>
+</html>
